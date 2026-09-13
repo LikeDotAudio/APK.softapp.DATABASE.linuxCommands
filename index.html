@@ -1,0 +1,622 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>🐧 Linux System & Audio Kernel Dashboard — APK.audio</title>
+  <style>
+    :root {
+      --os-bg: #090d16;
+      --card-bg: #111827;
+      --border-color: #1f293d;
+      --accent-blue: #3b82f6;
+      --accent-green: #10b981;
+      --accent-amber: #f59e0b;
+      --accent-red: #ef4444;
+      --accent-purple: #8b5cf6;
+      --accent-pink: #ec4899;
+      --text-bright: #f9fafb;
+      --text-muted: #9ca3af;
+      --hover-glow: rgba(59, 130, 246, 0.2);
+    }
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background-color: var(--os-bg);
+      color: var(--text-bright);
+      line-height: 1.6;
+      padding: 2rem 1.5rem;
+    }
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+    header {
+      border-bottom: 1px solid var(--border-color);
+      padding-bottom: 1.5rem;
+      margin-bottom: 2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+    .header-title h1 {
+      font-size: 2.25rem;
+      font-weight: 800;
+      color: var(--text-bright);
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+    .header-title p {
+      color: var(--text-muted);
+      font-size: 1rem;
+      margin-top: 0.25rem;
+    }
+    .back-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.5rem 1rem;
+      background: rgba(59, 130, 246, 0.15);
+      border: 1px solid rgba(59, 130, 246, 0.3);
+      border-radius: 8px;
+      color: var(--accent-blue);
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.9rem;
+      transition: all 0.2s ease;
+    }
+    .back-link:hover {
+      background: var(--accent-blue);
+      color: #fff;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+      gap: 1.5rem;
+      margin-bottom: 2rem;
+    }
+    .card {
+      background-color: var(--card-bg);
+      border: 1px solid var(--border-color);
+      border-radius: 12px;
+      padding: 1.5rem;
+    }
+    .card-title {
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: #ffffff;
+      margin-bottom: 1rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      border-bottom: 1px solid var(--border-color);
+      padding-bottom: 0.5rem;
+    }
+    .metric-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 0.5rem 0;
+      border-bottom: 1px dashed rgba(255, 255, 255, 0.08);
+      font-size: 0.925rem;
+    }
+    .metric-row:last-child {
+      border-bottom: none;
+    }
+    .metric-label {
+      color: var(--text-muted);
+    }
+    .not-live {
+      margin: 0 0 1rem;
+      padding: 0.5rem 0.85rem;
+      border: 1px dashed var(--border-color);
+      border-radius: 8px;
+      color: var(--text-muted);
+      font-size: 0.8rem;
+      letter-spacing: 0.02em;
+    }
+    .metric-value {
+      font-weight: 600;
+      font-family: monospace;
+      color: var(--accent-blue);
+    }
+    .badge-green {
+      background: rgba(16, 185, 129, 0.15);
+      border: 1px solid rgba(16, 185, 129, 0.3);
+      color: var(--accent-green);
+      padding: 0.15rem 0.5rem;
+      border-radius: 6px;
+      font-size: 0.8rem;
+    }
+    .badge-blue {
+      background: rgba(59, 130, 246, 0.15);
+      border: 1px solid rgba(59, 130, 246, 0.3);
+      color: var(--accent-blue);
+      padding: 0.15rem 0.5rem;
+      border-radius: 6px;
+      font-size: 0.8rem;
+    }
+    .badge-amber {
+      background: rgba(245, 158, 11, 0.15);
+      border: 1px solid rgba(245, 158, 11, 0.3);
+      color: var(--accent-amber);
+      padding: 0.15rem 0.5rem;
+      border-radius: 6px;
+      font-size: 0.8rem;
+    }
+    /* Visually hidden, still read aloud. The page had no such class and so no
+       way to name a control without adding visible chrome. */
+    .sr-only {
+      position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+      overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0;
+    }
+
+
+    /* Emergency Section */
+    .emergency-section {
+      background-color: #1a0c10;
+      border: 1px solid rgba(239, 68, 68, 0.4);
+      border-radius: 12px;
+      padding: 1.75rem;
+      margin-bottom: 2.5rem;
+    }
+    .emergency-header {
+      color: #ef4444;
+      font-size: 1.4rem;
+      font-weight: 800;
+      margin-bottom: 1.25rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+    .emergency-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(360px, 1fr));
+      gap: 1.25rem;
+    }
+    .emergency-card {
+      background: #0d0507;
+      border: 1px solid rgba(239, 68, 68, 0.3);
+      border-radius: 10px;
+      padding: 1.25rem;
+    }
+
+    /* Tips Section */
+    .tips-section {
+      background-color: var(--card-bg);
+      border: 1px solid var(--border-color);
+      border-radius: 12px;
+      padding: 1.75rem;
+    }
+    .tips-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 1.25rem;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+    .search-input {
+      background: #090d16;
+      border: 1px solid var(--border-color);
+      color: #ffffff;
+      padding: 0.5rem 1rem;
+      border-radius: 8px;
+      font-size: 0.9rem;
+      width: 280px;
+    }
+    .tip-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(360px, 1fr));
+      gap: 1.25rem;
+    }
+    .tip-card {
+      background: #090d16;
+      border: 1px solid var(--border-color);
+      border-radius: 10px;
+      padding: 1.25rem;
+    }
+    .tip-tag {
+      display: inline-block;
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      padding: 0.15rem 0.5rem;
+      border-radius: 4px;
+      margin-bottom: 0.5rem;
+    }
+    .tag-audio { background: rgba(16, 185, 129, 0.2); color: #10b981; }
+    .tag-net { background: rgba(59, 130, 246, 0.2); color: #3b82f6; }
+    .tag-mqtt { background: rgba(139, 92, 246, 0.2); color: #a78bfa; }
+    .tag-docker { background: rgba(245, 158, 11, 0.2); color: #f59e0b; }
+    .tag-emergency { background: rgba(239, 68, 68, 0.2); color: #ef4444; }
+    .tip-title {
+      font-weight: 700;
+      font-size: 1.05rem;
+      margin-bottom: 0.4rem;
+      color: #ffffff;
+    }
+    .tip-desc {
+      font-size: 0.875rem;
+      color: var(--text-muted);
+      margin-bottom: 0.75rem;
+    }
+    .code-block {
+      background: #04060d;
+      border: 1px solid #1e293b;
+      padding: 0.6rem 0.8rem;
+      border-radius: 6px;
+      font-family: monospace;
+      font-size: 0.85rem;
+      color: #38bdf8;
+      overflow-x: auto;
+      white-space: pre-wrap;
+      word-break: break-all;
+    }
+    .code-emergency {
+      background: #180306;
+      border: 1px solid rgba(239, 68, 68, 0.4);
+      color: #fca5a5;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="header-title">
+        <h1>🐧 Linux System & Audio Kernel</h1>
+        <p>APK.audio Architecture — Real-Time Sub-millisecond Linux Audio & Network Operating Environment</p>
+      </div>
+      <div>
+        <a class="back-link" href="../../index.html">🏠 Ecosystem Portal</a>
+        <a class="back-link" href="../APK.audio/index.html" style="margin-left: 0.5rem;">📻 APK.audio Shell</a>
+      </div>
+    </header>
+
+    <!-- These cards are a WORKED EXAMPLE, not a reading. Every value below is
+         hardcoded markup: the page holds no connection to any host, broker or
+         node, and it never did. The fabricated live-telemetry pane that used to
+         sit under them was deleted on 2026-08-29 (PLAN-124.01); this notice is
+         what stops the same reading being made of what it left behind. -->
+    <p class="not-live">Reference values from one example rig — this page reads nothing live.</p>
+
+    <div class="grid">
+      <!-- Card 1: System & Kernel Spec -->
+      <div class="card">
+        <div class="card-title">🖥️ Host OS & Kernel Metrics</div>
+        <div class="metric-row">
+          <span class="metric-label">OS Platform</span>
+          <span class="metric-value">Ubuntu 24.04 LTS (x86_64)</span>
+        </div>
+        <div class="metric-row">
+          <span class="metric-label">Linux Kernel</span>
+          <span class="metric-value">7.0.0-30-generic</span>
+        </div>
+        <div class="metric-row">
+          <span class="metric-label">Hostname</span>
+          <span class="metric-value">APK-Shop</span>
+        </div>
+        <div class="metric-row">
+          <span class="metric-label">CPU Cores</span>
+          <span class="metric-value">12 Threads</span>
+        </div>
+        <div class="metric-row">
+          <span class="metric-label">Memory</span>
+          <span class="metric-value">30.41 GiB</span>
+        </div>
+        <div class="metric-row">
+          <span class="metric-label">Kernel Scheduler</span>
+          <span class="metric-value"><span class="badge-green">PREEMPT_RT / Low-Latency</span></span>
+        </div>
+      </div>
+
+      <!-- Card 2: Network Interfaces & Public MQTT -->
+      <div class="card">
+        <div class="card-title">📡 Network Interfaces & MQTT Bus</div>
+        <div class="metric-row">
+          <span class="metric-label">Ethernet (enp12s0)</span>
+          <span class="metric-value">44.44.44.156/16</span>
+        </div>
+        <div class="metric-row">
+          <span class="metric-label">Wi-Fi (wlp13s0)</span>
+          <span class="metric-value">44.44.44.153/16</span>
+        </div>
+        <div class="metric-row">
+          <span class="metric-label">Default Gateway</span>
+          <span class="metric-value">44.44.44.1</span>
+        </div>
+        <div class="metric-row">
+          <span class="metric-label">Public MQTT Broker</span>
+          <span class="metric-value">test.mosquitto.org:1883</span>
+        </div>
+        <div class="metric-row">
+          <span class="metric-label">WebSocket Transport</span>
+          <span class="metric-value">wss://test.mosquitto.org:8081</span>
+        </div>
+        <div class="metric-row">
+          <span class="metric-label">MQTT Bus Status</span>
+          <span class="metric-value"><span class="badge-green">ONLINE & SYNCED</span></span>
+        </div>
+      </div>
+
+      <!-- Card 3: Discovered mDNS Audio Nodes -->
+      <div class="card">
+        <div class="card-title">🔍 Discovered Network Nodes</div>
+        <div class="metric-row">
+          <span class="metric-label">henry-desk-AMS2N.local</span>
+          <span class="metric-value">44.44.44.168:80</span>
+        </div>
+        <div class="metric-row">
+          <span class="metric-label">WBS-preMO-222.local</span>
+          <span class="metric-value">44.44.44.158:80</span>
+        </div>
+        <div class="metric-row">
+          <span class="metric-label">WBS-32ME-RIGHT.local</span>
+          <span class="metric-value">192.168.32.233:80</span>
+        </div>
+        <div class="metric-row">
+          <span class="metric-label">Protocol Bridges</span>
+          <span class="metric-value"><span class="badge-blue">AES70 / NMOS / mDNS</span></span>
+        </div>
+        <div class="metric-row">
+          <span class="metric-label">Audio Framework</span>
+          <span class="metric-value"><span class="badge-amber">ALSA / PipeWire DSP</span></span>
+        </div>
+        <div class="metric-row">
+          <span class="metric-label">Portal Local Container</span>
+          <span class="metric-value">http://localhost:8090/</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- 🚨 Emergency Linux Commands & System Rescue Section -->
+    <section class="emergency-section">
+      <div class="emergency-header">🚨 Emergency Linux Recovery & Rescue Commands</div>
+      <div class="emergency-grid">
+        <!-- Emergency 1 -->
+        <div class="emergency-card">
+          <span class="tip-tag tag-emergency">System Freeze</span>
+          <div class="tip-title">1. Safe Emergency System Reboot (REISUB)</div>
+          <div class="tip-desc">When Xorg/Wayland completely freezes, hold <kbd>Alt + SysRq</kbd> and type <b>R - E - I - S - U - B</b> in sequence to safely unraw keyboard, terminate, kill, sync disk, unmount, and reboot without data corruption.</div>
+          <div class="code-block code-emergency"># Enable SysRq magic key in Linux kernel:
+echo 1 | sudo tee /proc/sys/kernel/sysrq
+# Key sequence: Alt + SysRq + (r -> e -> i -> s -> u -> b)</div>
+        </div>
+
+        <!-- Emergency 2 -->
+        <div class="emergency-card">
+          <span class="tip-tag tag-emergency">Audio Crash</span>
+          <div class="tip-title">2. Emergency Audio Server & ALSA Reset</div>
+          <div class="tip-desc">Restart PipeWire / PulseAudio or release locked `/dev/snd` audio soundcard handles instantly when sound drops or stutters.</div>
+          <div class="code-block code-emergency"># Restart PipeWire & WirePlumber user services:
+systemctl --user restart pipewire pipewire-pulse wireplumber
+# Identify processes holding soundcard:
+sudo fuser -v /dev/snd/*</div>
+        </div>
+
+        <!-- Emergency 3 -->
+        <div class="emergency-card">
+          <span class="tip-tag tag-emergency">OOM / Memory</span>
+          <div class="tip-title">3. Force Emergency Memory Release</div>
+          <div class="tip-desc">Force system page cache, dentries, and inodes to flush to RAM when system memory is near OOM (Out Of Memory).</div>
+          <div class="code-block code-emergency">sudo sync && echo 3 | sudo tee /proc/sys/vm/drop_caches</div>
+        </div>
+
+        <!-- Emergency 4 -->
+        <div class="emergency-card">
+          <span class="tip-tag tag-emergency">Port Lockup</span>
+          <div class="tip-title">4. Kill Process Holding Locked Port</div>
+          <div class="tip-desc">Instantly terminate any background or zombie process holding a specific TCP port (e.g. 1883 or 8080).</div>
+          <div class="code-block code-emergency">sudo kill -9 $(sudo lsof -t -i:8080)
+# Or for MQTT broker port 1883:
+sudo kill -9 $(sudo lsof -t -i:1883)</div>
+        </div>
+
+        <!-- Emergency 5 -->
+        <div class="emergency-card">
+          <span class="tip-tag tag-emergency">Docker Reset</span>
+          <div class="tip-title">5. Emergency Docker Container Cleanup</div>
+          <div class="tip-desc">Force terminate all running/stuck Docker containers and prune unused build context layers.</div>
+          <div class="code-block code-emergency">docker rm -f $(docker ps -aq)
+docker system prune -a --volumes -f</div>
+        </div>
+
+        <!-- Emergency 6 -->
+        <div class="emergency-card">
+          <span class="tip-tag tag-emergency">Network Panic</span>
+          <div class="tip-title">6. Reset Stuck Network Interface & ARP</div>
+          <div class="tip-desc">Bounce a frozen ethernet interface and clear stale network ARP neighbor tables.</div>
+          <div class="code-block code-emergency">sudo ip link set enp12s0 down && sudo ip link set enp12s0 up
+sudo ip neighbor flush all</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 💡 Linux Audio & System Power Tips Section -->
+    <section class="tips-section">
+      <div class="tips-header" role="search">
+        <h2 style="font-size: 1.5rem; font-weight: 800; color: #ffffff;">💡 Linux Audio & System Power Tips</h2>
+        <label class="sr-only" for="tipSearch">Search the tip and recovery cards</label>
+        <input type="text" class="search-input" id="tipSearch" aria-label="Search the tip and recovery cards" aria-controls="tipGrid" placeholder="🔍 Search tips (e.g. real-time, audio, mqtt, docker)..." onkeyup="filterTips()">
+      </div>
+      <!-- A filter that matches nothing is silent to a screen reader unless the
+           count is announced. filterTips() writes the tally here. -->
+      <p id="tipCount" class="sr-only" role="status" aria-live="polite"></p>
+
+      <div class="tip-grid" id="tipGrid" role="region" aria-label="Linux audio and system power tips">
+        <!-- Tip 1 -->
+        <div class="tip-card">
+          <span class="tip-tag tag-audio">Low-Latency Audio</span>
+          <div class="tip-title">1. Enable Real-Time Scheduling Priority</div>
+          <div class="tip-desc">Grant audio user group real-time priority (`rtprio 95`) and unlimited memory locking (`memlock unlimited`) to eliminate xruns in PipeWire/ALSA.</div>
+          <div class="code-block">sudo echo "@audio - rtprio 95" >> /etc/security/limits.d/audio.conf
+sudo echo "@audio - memlock unlimited" >> /etc/security/limits.d/audio.conf</div>
+        </div>
+
+        <!-- Tip 2 -->
+        <div class="tip-card">
+          <span class="tip-tag tag-audio">Kernel Tuning</span>
+          <div class="tip-title">2. Set CPU Governor to Performance Mode</div>
+          <div class="tip-desc">Prevent CPU frequency scaling latency spikes during live WebAudio or DSP matrix mixing.</div>
+          <div class="code-block">echo performance | sudo tee /sys/devices/system/cpu/cpu*/cpufreq/scaling_governor</div>
+        </div>
+
+        <!-- Tip 3 -->
+        <div class="tip-card">
+          <span class="tip-tag tag-net">Network Discovery</span>
+          <div class="tip-title">3. mDNS / Zeroconf Service Discovery</div>
+          <div class="tip-desc">Browse local network mDNS services (AES67, RAVENNA, Dante, NMOS, HTTP endpoints) instantly from Linux CLI.</div>
+          <div class="code-block">avahi-browse -rt _http._tcp
+# Or browse custom OSC/NMOS:
+avahi-browse -rt _nmos-register._tcp</div>
+        </div>
+
+        <!-- Tip 4 -->
+        <div class="tip-card">
+          <span class="tip-tag tag-mqtt">MQTT Bus Inspection</span>
+          <div class="tip-title">4. Subscribe & Monitor MQTT Telemetry</div>
+          <div class="tip-desc">Listen to real-time telemetry, peak meters, and status topics on the public or local Mosquitto MQTT broker.</div>
+          <div class="code-block">mosquitto_sub -h test.mosquitto.org -t "APK.audio/System/#" -v</div>
+        </div>
+
+        <!-- Tip 5 -->
+        <div class="tip-card">
+          <span class="tip-tag tag-docker">Docker & Containers</span>
+          <div class="tip-title">5. Pass Sound Devices to Docker Containers</div>
+          <div class="tip-desc">Allow containerized audio applications or Rust DSP engines to access host ALSA soundcards directly.</div>
+          <div class="code-block">docker run --device /dev/snd -e MQTT_BROKER_URL=mqtt://test.mosquitto.org:1883 apk-audio-portal</div>
+        </div>
+
+        <!-- Tip 6 -->
+        <div class="tip-card">
+          <span class="tip-tag tag-net">Port Diagnostics</span>
+          <div class="tip-title">6. Inspect Active Ports & Listeners</div>
+          <div class="tip-desc">Quickly find which process is holding a port (e.g. 1883, 8080, 9001) using socket statistics.</div>
+          <div class="code-block">ss -tulpn | grep -E "1883|8080|9001"
+# Or using lsof:
+lsof -i :1883</div>
+        </div>
+
+        <!-- Tip 7: Make Folder -->
+        <div class="tip-card">
+          <span class="tip-tag tag-audio">Directory Ops</span>
+          <div class="tip-title">7. Make Folder (Directory Creation)</div>
+          <div class="tip-desc">Create a new folder or nested directory path structure safely with parent directories created as needed.</div>
+          <div class="code-block"># Create a single folder:
+mkdir my_folder
+
+# Create nested parent/child folders:
+mkdir -p path/to/my/new_folder</div>
+        </div>
+
+        <!-- Tip 8: Move Folder -->
+        <div class="tip-card">
+          <span class="tip-tag tag-audio">Directory Ops</span>
+          <div class="tip-title">8. Move or Rename Folder</div>
+          <div class="tip-desc">Move a folder to a new location or rename an existing folder on the Linux filesystem.</div>
+          <div class="code-block"># Move folder to a new path:
+mv /path/to/source_folder /path/to/destination_folder/
+
+# Rename folder in place:
+mv old_folder_name new_folder_name</div>
+        </div>
+
+        <!-- Tip 9: Restart MQTT -->
+        <div class="tip-card">
+          <span class="tip-tag tag-mqtt">MQTT Control</span>
+          <div class="tip-title">9. Restart MQTT Broker Service</div>
+          <div class="tip-desc">Restart Mosquitto MQTT broker service on host system or within Docker container stack.</div>
+          <div class="code-block"># Systemd Linux Service:
+sudo systemctl restart mosquitto
+
+# Docker Container Broker:
+docker restart Portal-Broker
+
+# Or via APK.audio MQTT Bus topic publish:
+# Topic: APK.audio/System/Control/Broker/Service/Restart</div>
+        </div>
+
+        <!-- Tip 10: Restart MariaDB -->
+        <div class="tip-card">
+          <span class="tip-tag tag-net">Database Control</span>
+          <div class="tip-title">10. Restart MariaDB / MySQL Server</div>
+          <div class="tip-desc">Restart MariaDB SQL database service on systemd Linux host or Docker container.</div>
+          <div class="code-block"># Systemd Service restart:
+sudo systemctl restart mariadb
+# Or legacy init: sudo service mariadb restart
+
+# Docker Container restart:
+docker restart mariadb</div>
+        </div>
+
+        <!-- Tip 11: Docker Helper -->
+        <div class="tip-card">
+          <span class="tip-tag tag-docker">Docker Helper</span>
+          <div class="tip-title">11. Docker Helper & Quick Commands</div>
+          <div class="tip-desc">Essential Docker management commands for container status, logs, builds, and interactive shells.</div>
+          <div class="code-block"># List running containers:
+docker ps
+
+# Stream container live logs:
+docker logs -f <container_name>
+
+# Execute interactive bash shell inside container:
+docker exec -it <container_name> bash
+
+# Spin up compose stack with rebuild:
+docker compose up -d --build</div>
+        </div>
+
+        <!-- Tip 12: Move Thin File or Pipeline -->
+        <div class="tip-card">
+          <span class="tip-tag tag-audio">Thin Domain</span>
+          <div class="tip-title">12. Move a Thin File or Pipeline</div>
+          <div class="tip-desc">Move web applications, inputs/outputs, sidecar formatters, or pipeline scripts into the APK.audio/Thin domain.</div>
+          <div class="code-block"># Move a Thin application or pipeline folder into APK.audio/Thin:
+mv /path/to/thin_pipeline /home/anthony/Documents/GitProjects/APK.audio/APK.audio/Thin/
+
+# Move Inputs or Outputs directories:
+mv apps/Inputs APK.audio/Thin/Inputs
+mv apps/Outputs APK.audio/Thin/Outputs</div>
+        </div>
+
+        <!-- Tip 13: KOMAND Model-to-Control Optimization -->
+        <div class="tip-card">
+          <span class="tip-tag tag-mqtt">KOMAND Engine</span>
+          <div class="tip-title">13. KOMAND Model-to-Control Translation</div>
+          <div class="tip-desc">KOMAND takes a hardware model number extracted during Discovery (e.g. 34401A, N9340B) and maps it directly to an optimized SCPI/AES70 control language schema.</div>
+          <div class="code-block"># 1. Discovery detects model: "Agilent Technologies,N9340B" -> model="N9340B"
+# 2. KOMAND maps model to optimized SCPI dictionary: target=".../visa/Device/SA/N9340B/Dev1/Write"
+# 3. KOMAND publishes sub-millisecond control write & triggers readback:
+#    Topic: APK.audio/System/Protocols/visa/Device/SA/N9340B/Dev1/Write
+#    Payload: {"command": ":FREQ:CENT 800MHz", "readback": ":FREQ:CENT?"}</div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    function filterTips() {
+      const q = document.getElementById('tipSearch').value.toLowerCase();
+      const cards = document.querySelectorAll('.tip-card, .emergency-card');
+      let shown = 0;
+      cards.forEach(card => {
+        const match = card.textContent.toLowerCase().includes(q);
+        card.style.display = match ? 'block' : 'none';
+        if (match) shown++;
+      });
+      // Announced, because a filter that matches nothing looks identical to a
+      // filter that has not run yet.
+      document.getElementById('tipCount').textContent =
+        q ? `${shown} of ${cards.length} cards match "${q}"` : `${cards.length} cards`;
+    }
+  </script>
+</body>
+</html>
