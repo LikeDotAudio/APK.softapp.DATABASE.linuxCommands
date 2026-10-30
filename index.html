@@ -333,12 +333,12 @@
           <span class="metric-value">44.44.44.1</span>
         </div>
         <div class="metric-row">
-          <span class="metric-label">Public MQTT Broker</span>
-          <span class="metric-value">test.mosquitto.org:1883</span>
+          <span class="metric-label">Rig Broker (Broker-Mosquitto)</span>
+          <span class="metric-value">127.0.0.1:1883</span>
         </div>
         <div class="metric-row">
           <span class="metric-label">WebSocket Transport</span>
-          <span class="metric-value">wss://test.mosquitto.org:8081</span>
+          <span class="metric-value">wss://apk.local/mqtt</span>
         </div>
         <div class="metric-row">
           <!-- No status badge here: a green "ONLINE" on a page that reads nothing
@@ -484,8 +484,8 @@ avahi-browse -rt _nmos-register._tcp</div>
         <div class="tip-card">
           <span class="tip-tag tag-mqtt">MQTT Bus Inspection</span>
           <div class="tip-title">4. Subscribe & Monitor MQTT Telemetry</div>
-          <div class="tip-desc">Listen to real-time telemetry, peak meters, and status topics on the public or local Mosquitto MQTT broker.</div>
-          <div class="code-block">mosquitto_sub -h test.mosquitto.org -t "APK.audio/System/#" -v</div>
+          <div class="tip-desc">Listen to real-time telemetry, peak meters, and status topics on the rig's own broker, Broker-Mosquitto. It publishes 1883 on loopback only, so run this on the bench host.</div>
+          <div class="code-block">mosquitto_sub -h 127.0.0.1 -p 1883 -t "APK.audio/System/#" -v</div>
         </div>
 
         <!-- Tip 5 -->
@@ -493,7 +493,9 @@ avahi-browse -rt _nmos-register._tcp</div>
           <span class="tip-tag tag-docker">Docker & Containers</span>
           <div class="tip-title">5. Pass Sound Devices to Docker Containers</div>
           <div class="tip-desc">Allow containerized audio applications or Rust DSP engines to access host ALSA soundcards directly.</div>
-          <div class="code-block">docker run --device /dev/snd -e MQTT_BROKER_URL=mqtt://test.mosquitto.org:1883 apk-audio-portal</div>
+          <div class="code-block"># Host networking reaches the rig's broker on loopback (Broker-Mosquitto):
+docker run --rm --network host --device /dev/snd \
+  -e MQTT_HOST=127.0.0.1 -e MQTT_PORT=1883 &lt;image&gt;</div>
         </div>
 
         <!-- Tip 6 -->
@@ -539,7 +541,7 @@ mv old_folder_name new_folder_name</div>
 sudo systemctl restart mosquitto
 
 # Docker Container Broker:
-docker restart Portal-Broker
+docker restart Broker-Mosquitto
 
 # Or via APK.audio MQTT Bus topic publish:
 # Topic: APK.audio/System/Control/Broker/Service/Restart</div>

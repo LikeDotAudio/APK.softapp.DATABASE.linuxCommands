@@ -8,7 +8,7 @@ The rules this one page keeps, each with the place in `index.html` that keeps it
 |---|---|---|
 | **A reference value is labelled as one.** The top cards are a worked example, not a reading, and the page says so before the first card. | the comment and `<p class="not-live">` above the grid (lines 282–288) | — |
 | **No status badge on a page that reads nothing.** The MQTT card once showed a green "ONLINE & SYNCED"; it now shows the `mosquitto_sub` command that would tell you. | MQTT card, "Check the bus yourself" row (lines 343–347) | The other three badges (`PREEMPT_RT / Low-Latency`, `AES70 / NMOS / mDNS`, `ALSA / PipeWire DSP`) are coloured like states, though they name specs, not readings |
-| **Read-only.** No `fetch`, WebSocket or MQTT client; every command is text for a person to copy. | the only script is `filterTips()` (lines 607–621) | — |
-| **Say what a filter found, including nothing.** | `filterTips()` writes "N of M cards match" to the `role="status"` live region `#tipCount` (line 453, lines 619–620) | — |
+| **Read-only.** No `fetch`, WebSocket or MQTT client; every command is text for a person to copy. | the only script is `filterTips()` (lines 609–623) | — |
+| **Say what a filter found, including nothing.** | `filterTips()` writes "N of M cards match" to the `role="status"` live region `#tipCount` (line 453, lines 621–622) | — |
 | **One file, no build.** Inline CSS and script, no dependencies. | `index.html` is the whole app | — |
-| **The local broker first.** | — | Tip 4 and Tip 5 point `mosquitto_sub` and `MQTT_BROKER_URL` at the public `test.mosquitto.org`, not the rig's own Broker-Mosquitto |
+| **The local broker first.** Every broker the page names is the rig's own Broker-Mosquitto (loopback `127.0.0.1:1883`, browsers through `wss://apk.local/mqtt`), never a public test broker; Tip 5 sets `MQTT_HOST`/`MQTT_PORT`, the names the agents read. | MQTT card (lines 335–342), Tip 4 (line 488), Tip 5 (lines 496–498), Tip 9 (`docker restart Broker-Mosquitto`) | — |
