@@ -46,10 +46,10 @@ dependencies, no network requests. It holds:
 
 ## 🏛 Philosophy
 
-- **Refusal over fabrication — mostly.** A reference value is labelled as one: the "not live"
+- **Refusal over fabrication.** A reference value is labelled as one: the "not live"
   notice and the PLAN-124.01 comment in `index.html` exist because a hard-coded pane was once
-  read as telemetry. One badge still reads like a reading: the MQTT card's
-  "ONLINE & SYNCED".
+  read as telemetry. No card carries a status badge: where the MQTT card once showed a green
+  "ONLINE & SYNCED", it now shows the `mosquitto_sub` command that would tell you.
 - **Read-only.** The page runs nothing and connects to nothing; every command is text for a
   person to copy (`index.html`, no `fetch`/WebSocket/MQTT code).
 - **Say what a filter found.** The search announces its count, including zero

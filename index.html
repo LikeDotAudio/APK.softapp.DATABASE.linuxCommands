@@ -341,8 +341,10 @@
           <span class="metric-value">wss://test.mosquitto.org:8081</span>
         </div>
         <div class="metric-row">
-          <span class="metric-label">MQTT Bus Status</span>
-          <span class="metric-value"><span class="badge-green">ONLINE & SYNCED</span></span>
+          <!-- No status badge here: a green "ONLINE" on a page that reads nothing
+               was read as a live reading. This row says how to look instead. -->
+          <span class="metric-label">Check the bus yourself</span>
+          <span class="metric-value"><code>mosquitto_sub -h &lt;broker&gt; -t '$SYS/broker/uptime' -C 1</code></span>
         </div>
       </div>
 
