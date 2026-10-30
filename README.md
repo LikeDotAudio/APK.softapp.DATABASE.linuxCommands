@@ -54,3 +54,7 @@ dependencies, no network requests. It holds:
   person to copy (`index.html`, no `fetch`/WebSocket/MQTT code).
 - **Say what a filter found.** The search announces its count, including zero
   (`filterTips()`, `index.html`).
+
+<!-- wiki:smoke -->
+**Smoke test** — ✅ PASS 2/2 since 2026-10-30 12:51 EDT — [results](Documentation/%F0%9F%A7%A9Manual%20and%20Artifacts/SMOKE.md)
+<!-- /wiki:smoke -->
