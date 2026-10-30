@@ -1,6 +1,8 @@
 # DATABASE.linuxCommands
 
 > 🐧 **Linux Tips** — a one-page cheat sheet for the Linux host under a low-latency audio rig.
+>
+> 📚 **Wiki:** [Documentation/README.md](Documentation/README.md) — principles, architecture, delivery.
 
 ---
 

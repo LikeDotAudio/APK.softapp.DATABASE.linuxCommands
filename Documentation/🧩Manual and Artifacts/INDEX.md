@@ -5,5 +5,8 @@ How to use it and how it is built.
 ← [Wiki home](../README.md)
 
 <!-- wiki:index -->
-_Nothing filed here yet._
+| Page | What |
+|---|---|
+| [ARCHITECTURE.md](ARCHITECTURE.md) | Architecture — DATABASE.linuxCommands |
+| [SMOKE.md](SMOKE.md) | Smoke test — DATABASE.linuxCommands |
 <!-- /wiki:index -->
