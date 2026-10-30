@@ -13,4 +13,4 @@ Is `DATABASE.linuxCommands` deployed? Written by `.apk.scripts/smoke.py` from th
 
 Re-run: `python3 .apk.scripts/smoke.py PODS/POD.THIN/Softapps/DATABASE/DATABASE.linuxCommands`
 
-<!-- smoke:sig c2f9581826ef since 2026-10-30 12:51 EDT -->
+<!-- smoke:sig a99d97ea3d83 since 2026-10-30 12:51 EDT -->
