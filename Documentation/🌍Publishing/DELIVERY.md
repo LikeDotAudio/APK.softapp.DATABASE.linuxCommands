@@ -12,6 +12,12 @@
 
 Remote: `https://github.com/LikeDotAudio/APK.softapp.DATABASE.linuxCommands.git` (no workflow of its own).
 
-**Tested:** only by `.apk.scripts/smoke.py` — pushed, and the live URL answers 200 ([SMOKE](../%F0%9F%A7%A9Manual%20and%20Artifacts/SMOKE.md)).
+**Tested:** `python3 check.py` (house rules + rig values against the compose files, exit 1 on drift), and `.apk.scripts/smoke.py` — pushed, and the live URL answers 200 ([SMOKE](../%F0%9F%A7%A9Manual%20and%20Artifacts/SMOKE.md)).
 
-**Not automated:** no test of the page's content or of `filterTips()`; no check that a command in a card still works; the image rebuild on the rig is by hand.
+**Not automated:** `check.py` runs by hand before push (the root CI verifies nothing on purpose); no test of `filterTips()`; no check that a command in a card still works; the image rebuild on the rig is by hand.
+
+## Delivered from the 2026-10-30 audit
+
+- **Recovery card 5 spares the broker and every volume** — `index.html` card 5 no longer says `docker rm -f $(docker ps -aq)` / `docker system prune -a --volumes -f`; it points at DockTor's `remove-dead-containers.sh` and `prune.sh`, gives the by-hand equivalent (`docker container prune --filter "label!=apk.audio.protected=true"`, image and builder prune, no volumes) and names the commands never to run. Card 4 no longer `kill -9`s the 1883 holder; it restarts Broker-Mosquitto. Verified: `python3 check.py` passes on the new page and fails (3 house-rule hits) on the previous `index.html`.
+- **Rig values marked with their stack, drift checked** — the broker row (`DATABUS.Broker.MQTT` compose, `127.0.0.1:1883:1883`) and the portal row (was a wrong `localhost:8090`, now Storage-Portal `localhost:8080` from `DATABASE.server.SQL` compose) carry `data-source`/`data-expect`; `check.py` reads the compose files. Verified: `python3 check.py` → 2 values checked, OK.
+- **Inert `topic` dropped** from `display.json` (nothing published or subscribed; the OsApi walker derives a launcher id when absent). The page stays a Softapps tile under Utilities › Sound, baked into WEB.Frontend-Assets (rebuild with `up-stack.sh WEB.Frontend-Assets` — not run here).

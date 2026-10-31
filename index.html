@@ -334,7 +334,7 @@
         </div>
         <div class="metric-row">
           <span class="metric-label">Rig Broker (Broker-Mosquitto)</span>
-          <span class="metric-value">127.0.0.1:1883</span>
+          <span class="metric-value" data-source="PODS/POD.databus/DATABUS.Broker.MQTT/Docker/docker-compose.yml" data-expect="127.0.0.1:1883:1883">127.0.0.1:1883</span>
         </div>
         <div class="metric-row">
           <span class="metric-label">WebSocket Transport</span>
@@ -372,8 +372,8 @@
           <span class="metric-value"><span class="badge-amber">ALSA / PipeWire DSP</span></span>
         </div>
         <div class="metric-row">
-          <span class="metric-label">Portal Local Container</span>
-          <span class="metric-value">http://localhost:8090/</span>
+          <span class="metric-label">Storage-Portal (local)</span>
+          <span class="metric-value" data-source="PODS/POD.database/DATABASE.server.SQL/Docker/docker-compose.yml" data-expect="${PORT:-8080}:80">http://localhost:8080/</span>
         </div>
       </div>
     </div>
@@ -415,19 +415,30 @@ sudo fuser -v /dev/snd/*</div>
         <div class="emergency-card">
           <span class="tip-tag tag-emergency">Port Lockup</span>
           <div class="tip-title">4. Kill Process Holding Locked Port</div>
-          <div class="tip-desc">Instantly terminate any background or zombie process holding a specific TCP port (e.g. 1883 or 8080).</div>
-          <div class="code-block code-emergency">sudo kill -9 $(sudo lsof -t -i:8080)
-# Or for MQTT broker port 1883:
-sudo kill -9 $(sudo lsof -t -i:1883)</div>
+          <div class="tip-desc">Terminate a stray host process holding a TCP port. Look first: on an APK.audio host 1883 is Broker-Mosquitto and 8080 is Storage-Portal (their docker-proxy holds the port), and killing those breaks the rig. Restart a container, never kill it.</div>
+          <div class="code-block code-emergency"># Who holds it? (a docker-proxy line means a container — restart that instead)
+sudo lsof -i :&lt;port&gt;
+# A stray host process (not docker-proxy), by its pid:
+sudo kill &lt;pid&gt;   # escalate to kill -9 only if it ignores TERM
+# The broker port 1883 — restart, never kill (the broker is protected):
+docker restart Broker-Mosquitto</div>
         </div>
 
         <!-- Emergency 5 -->
         <div class="emergency-card">
           <span class="tip-tag tag-emergency">Docker Reset</span>
-          <div class="tip-title">5. Emergency Docker Container Cleanup</div>
-          <div class="tip-desc">Force terminate all running/stuck Docker containers and prune unused build context layers.</div>
-          <div class="code-block code-emergency">docker rm -f $(docker ps -aq)
-docker system prune -a --volumes -f</div>
+          <div class="tip-title">5. Safe Docker Cleanup (spares the broker and every volume)</div>
+          <div class="tip-desc">Reclaim stopped containers, dangling images and build cache without touching Broker-Mosquitto (labelled <code>apk.audio.protected=true</code>) or any named volume — mariadb-data, broker-data, baremetal-state, mqtt-exchange and gui-frames read as "unused" whenever the stack is down. DockTor's own sweeps do this; prefer them. A stuck container is restarted by name, not swept.</div>
+          <div class="code-block code-emergency"># Preferred — DockTor's sweeps (MANAGER.Docktor/K8):
+./remove-dead-containers.sh --dry-run   # then without --dry-run
+./prune.sh                              # stopped containers + dangling images + build cache
+# By hand, the same thing:
+docker container prune -f --filter "label!=apk.audio.protected=true"
+docker image prune -f &amp;&amp; docker builder prune -f
+# One stuck container, by name:
+docker restart &lt;container&gt;
+# NEVER on this rig: docker rm -f $(docker ps -aq), any --volumes prune,
+# docker volume prune — they remove the protected broker and the state volumes.</div>
         </div>
 
         <!-- Emergency 6 -->

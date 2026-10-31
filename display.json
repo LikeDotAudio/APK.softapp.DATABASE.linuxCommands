@@ -8,7 +8,6 @@
   "class": "artifact",
   "app": "APK:Softapps/DATABASE/DATABASE.linuxCommands/index.html",
   "description": "A cheat sheet for the host under a low-latency audio rig: real-time scheduling limits, PipeWire and ALSA, Docker with /dev/snd, held ports, restarting the broker. Thirteen tip cards and six recovery cards, filtered client-side. READ-ONLY: it holds no connection to anything, and the metric cards at the top are reference values from one example rig rather than a reading.",
-  "topic": "APK.audio/Gui/Display/LinuxTips",
   "autostart": false,
   "requires": {"plugins": [], "services": []}
 }

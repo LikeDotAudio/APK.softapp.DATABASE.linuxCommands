@@ -23,7 +23,7 @@ dependencies, no network requests. It holds:
   one example rig — this page reads nothing live."* The live-telemetry pane that once sat
   under them was removed (PLAN-124.01, comment in `index.html`).
 - **Six emergency recovery cards** — REISUB reboot, PipeWire/ALSA reset, memory release, freeing
-  a held port, Docker cleanup, resetting a stuck interface.
+  a held port, a Docker cleanup that spares the broker and every volume, resetting a stuck interface.
 - **Thirteen tip cards** — real-time scheduling, CPU governor, mDNS, MQTT subscribe, `/dev/snd`
   into Docker, listening ports, folder moves, restarting the broker and MariaDB, Docker helpers,
   moving a THIN file, KOMAND model-to-control translation.
@@ -39,8 +39,9 @@ dependencies, no network requests. It holds:
   `PODS/POD.THIN/WEB.OsApi/SRC/server.py`) finds `index.html` and opens it as a `web` app.
   Opening the file directly in a browser works the same.
 * **Remote Repository**: `https://github.com/LikeDotAudio/APK.softapp.DATABASE.linuxCommands.git`
-* `topic` (`APK.audio/Gui/Display/LinuxTips`) is declared but nothing publishes or subscribes
-  to it; the page has no bus connection.
+* No `topic`: the page has no bus connection.
+* **Check:** `python3 check.py` — no card may remove Broker-Mosquitto or a named volume, and the
+  marked rig values must still be in their compose files.
 * The Scanalyzer reaches this folder through a symlink,
   `SCANALYZER.Like.audio/02_DATABASES/DATABASE.linuxCommands`.
 

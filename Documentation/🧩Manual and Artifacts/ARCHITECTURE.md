@@ -11,7 +11,7 @@ Open **Utilities › Sound › Linux Tips** in the desktop (the Softapps reader,
 `index.html` (one file, ~620 lines) in three sections:
 
 1. **Example rig** — three cards of hard-coded values (host/kernel, network and MQTT, discovered nodes) under a "reads nothing live" notice.
-2. **Emergency recovery** — six `.emergency-card`s: REISUB, PipeWire/ALSA reset, memory release, killing a port holder, Docker cleanup, interface reset.
+2. **Emergency recovery** — six `.emergency-card`s: REISUB, PipeWire/ALSA reset, memory release, freeing a port holder (restarting, never killing, the broker), a Docker cleanup that spares Broker-Mosquitto and every named volume, interface reset.
 3. **Tips** — thirteen `.tip-card`s (real-time limits, CPU governor, mDNS, MQTT subscribe, `/dev/snd` into Docker, ports, folder moves, broker/MariaDB restarts, Docker helpers, THIN file moves, KOMAND translation).
 
 ## How it works
@@ -23,4 +23,5 @@ The only code is `filterTips()` (bottom of the file), bound to the search box's 
 | File | What |
 |---|---|
 | `index.html` | the whole app: markup, inline CSS, `filterTips()` |
-| `display.json` | the desktop catalogue entry (`id: LinuxTips`, group Utilities › Sound, `kind: web`, no requirements). Its `topic` is declared but nothing publishes or subscribes to it. |
+| `check.py` | `python3 check.py` — fails on a card that would remove the broker or a volume, and on a `data-source`/`data-expect` rig value its compose file no longer contains (no dependencies) |
+| `display.json` | the desktop catalogue entry (`id: LinuxTips`, group Utilities › Sound, `kind: web`, no requirements). No `topic`: the page has no bus connection. |
