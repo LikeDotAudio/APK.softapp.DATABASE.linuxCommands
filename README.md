@@ -42,8 +42,7 @@ dependencies, no network requests. It holds:
 * No `topic`: the page has no bus connection.
 * **Check:** `python3 check.py` — no card may remove Broker-Mosquitto or a named volume, and the
   marked rig values must still be in their compose files.
-* The Scanalyzer reaches this folder through a symlink,
-  `SCANALYZER.Like.audio/02_DATABASES/DATABASE.linuxCommands`.
+* The Scanalyzer's `02_DATABASES/` symlinks into this family were removed on 2026-10-30 (SCANALYZER.Like.audio), so nothing reaches this folder by file path.
 
 ---
 
