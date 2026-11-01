@@ -21,3 +21,6 @@ Remote: `https://github.com/LikeDotAudio/APK.softapp.DATABASE.linuxCommands.git`
 - **Rig values marked with their stack, drift checked** — the broker row (`DATABUS.Broker.MQTT` compose, `127.0.0.1:1883:1883`) and the portal row (was a wrong `localhost:8090`, now Storage-Portal `localhost:8080` from `DATABASE.server.SQL` compose) carry `data-source`/`data-expect`; `check.py` reads the compose files. Verified: `python3 check.py` → 2 values checked, OK.
 - **Inert `topic` dropped** from `display.json` (nothing published or subscribed; the OsApi walker derives a launcher id when absent). The page stays a Softapps tile under Utilities › Sound, baked into WEB.Frontend-Assets (rebuild with `up-stack.sh WEB.Frontend-Assets` — not run here).
 - **Inbound symlink removed upstream** — SCANALYZER.Like.audio dropped `02_DATABASES/DATABASE.linuxCommands` (S01, 2026-10-30); README and delivery table updated.
+
+## Releases
+- **Released `2.0.0`, tag `v2.0.0`** (2026-11-01, ROAD-3452, the owner's V2) — no SDK pin; every manifest says 2.0.0; GitHub release `v2.0.0`.
