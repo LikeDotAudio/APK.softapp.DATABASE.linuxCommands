@@ -617,7 +617,17 @@ mv apps/Outputs APK.audio/Thin/Outputs</div>
     </section>
   </div>
 
+  <script src="./vendor/apk-contracts/apk-contracts.global.js"></script>
+  <script src="./vendor/apk-softapp/apk-softapp.js"></script>
   <script>
+    window.APKSoftapp && APKSoftapp.describe({
+      name: 'Linux Tips',
+      does: 'A read-only cheat sheet for the host under a low-latency audio rig: real-time limits, PipeWire/ALSA, Docker with /dev/snd, held ports, restarting the broker.',
+      inputs: [{ name: 'Search text', from: 'the search box (filters the tip and recovery cards as you type)' }],
+      outputs: [{ name: 'Nothing', to: 'holds no connection; copy a command by selecting it. The metric cards are reference values from one example rig, not a reading' }],
+      controls: [{ name: 'Search tips', how: 'type a word (real-time, audio, mqtt, docker); the count under the box says how many cards match' }],
+      problems: []
+    });
     function filterTips() {
       const q = document.getElementById('tipSearch').value.toLowerCase();
       const cards = document.querySelectorAll('.tip-card, .emergency-card');
