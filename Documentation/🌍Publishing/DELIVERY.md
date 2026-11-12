@@ -22,5 +22,14 @@ Remote: `https://github.com/LikeDotAudio/APK.softapp.DATABASE.linuxCommands.git`
 - **Inert `topic` dropped** from `display.json` (nothing published or subscribed; the OsApi walker derives a launcher id when absent). The page stays a Softapps tile under Utilities › Sound, baked into WEB.Frontend-Assets (rebuild with `up-stack.sh WEB.Frontend-Assets` — not run here).
 - **Inbound symlink removed upstream** — SCANALYZER.Like.audio dropped `02_DATABASES/DATABASE.linuxCommands` (S01, 2026-10-30); README and delivery table updated.
 
+## Delivered 2026-11-11 – 2026-11-12
+
+From this repository's own commits (the commit message is the record):
+
+- vendor: apk-contracts web bundle refreshed from contracts/generated/web (report.ts: LogLine + ProblemRecord, System/Problems family) (`492bc31`)
+- vendor/apk-softapp: re-vendored — every problem card is reported through the SDK (ROAD-3695 step 2) (`f5a563f`)
+- vendor: apk-contracts web bundle refreshed from contracts/generated/web (five report codes, ROAD-3695; unit-gate, ROAD-3684) (`eb31d61`)
+- re-vendor apk-contracts web bundle: contracts 2.4.0 retires APK.audio/Tests/{suite} (ROAD-3729) (`134fb71`)
+
 ## Releases
 - **Released `2.0.0`, tag `v2.0.0`** (2026-11-01, ROAD-3452, the owner's V2) — no SDK pin; every manifest says 2.0.0; GitHub release `v2.0.0`.
