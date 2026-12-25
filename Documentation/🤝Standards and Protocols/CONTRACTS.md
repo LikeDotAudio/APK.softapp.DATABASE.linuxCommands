@@ -27,3 +27,22 @@ The page calls `APKSoftapp.describe(...)` (`index.html:623`) with the vendored c
 ## Names the page quotes
 
 `Broker-Mosquitto` on `127.0.0.1:1883`, `wss://apk.local/mqtt`, Storage-Portal on `:8080`, the label `apk.audio.protected=true`, and the environment names `MQTT_HOST` / `MQTT_PORT`.
+
+## Page
+
+| Contract | Kept at |
+|---|---|
+| Search box `#tipSearch` filters `.tip-card` and `.emergency-card`; `#tipCount` is the live status line | `index.html:460-466`, `:631-644` |
+| `describe()`: input `Search text`, output `Nothing`, control `Search tips`, `problems: []` | `index.html:623-630` |
+| Links to `../../index.html` and `../APK.audio/index.html` | `index.html:278-279` |
+| Vendored scripts `vendor/apk-contracts/apk-contracts.global.js`, `vendor/apk-softapp/apk-softapp.js` | `index.html:620-621` |
+
+The cards also quote, as text only (the page sends nothing): `APK.audio/System/#`, `$SYS/broker/uptime`, `APK.audio/System/Control/Broker/Service/Restart` (`index.html:558`), and a VISA write `APK.audio/System/Protocols/visa/Device/SA/N9340B/Dev1/Write` with `{"command","readback"}` (`index.html:611-614`). This audit found no code for the Restart topic in `contracts/` or `POD.manager`; treat it as unverified. `check.py` does not check these topics.
+
+The manifest also sets `icon`, `kind: web`, `class: artifact`, `autostart: false`.
+
+## Audit coverage
+
+Read line by line: `check.py`, `display.json`, `index.html`.
+
+Not read: `vendor/` (vendored copies), `README.md` and other documentation pages.
