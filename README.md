@@ -15,8 +15,8 @@
 
 ## ⚙️ Repository Overview
 
-One self-contained page, `index.html` — inline CSS and one inline function, no build, no
-dependencies, no network requests. It holds:
+One page, `index.html` — inline CSS and one inline filter function, no build. It loads only the
+vendored `vendor/apk-softapp` client, which holds its app description. It holds:
 
 - **Three "example rig" cards** at the top (host/kernel, network and MQTT, discovered nodes).
   Every value is hard-coded markup, and the page says so above them: *"Reference values from
@@ -36,7 +36,7 @@ dependencies, no network requests. It holds:
 ## 🚀 Usage & Integration
 * **Web Portal Entry**: `Softapps/DATABASE/DATABASE.linuxCommands/index.html` — `display.json`
   (`id: LinuxTips`, "Linux Tips"); the Softapps reader (`walk_project()` in
-  `PODS/POD.THIN/WEB.OsApi/SRC/server.py`) finds `index.html` and opens it as a `web` app.
+  `PODS/POD.THIN/WEB.OsApi/SRC/osapi/apps.py`) finds `index.html` and opens it as a `web` app.
   Opening the file directly in a browser works the same.
 * **Remote Repository**: `https://github.com/LikeDotAudio/APK.softapp.DATABASE.linuxCommands.git`
 * No `topic`: the page has no bus connection.
@@ -60,3 +60,10 @@ dependencies, no network requests. It holds:
 <!-- wiki:smoke -->
 **Smoke test** — ✅ PASS 2/2 since 2026-10-30 12:51 EDT — [results](Documentation/%F0%9F%A7%A9Manual%20and%20Artifacts/SMOKE.md)
 <!-- /wiki:smoke -->
+
+## Manual, contracts, character, ideas
+
+- [Manual](Documentation/🧩Manual%20and%20Artifacts/MANUAL.md) (Simplified Technical English)
+- [Contracts](Documentation/🤝Standards%20and%20Protocols/CONTRACTS.md)
+- [Character](Documentation/🏛Philosophy/CHARACTER.md)
+- [Development ideas](Documentation/💡Notes%20and%20Ideas/DEVELOPMENT-IDEAS.md)
