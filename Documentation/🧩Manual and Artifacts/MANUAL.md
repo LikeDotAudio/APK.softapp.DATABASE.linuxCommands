@@ -50,4 +50,4 @@ The page has three parts.
 ## Limits
 
 - The page reads nothing live and has no bus connection.
-- The page is written for one rig. Check interface names such as `enp12s0` before you use them.
+- The page applies to one rig only. Check interface names such as `enp12s0` before you use them.
